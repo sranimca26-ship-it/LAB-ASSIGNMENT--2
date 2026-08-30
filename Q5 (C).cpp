@@ -1,0 +1,41 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Enter size: ";
+    cin >> n;
+
+    int lower[n*(n+1)/2];
+
+    cout << "Enter lower triangular elements row-wise:\n";
+
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j <= i; j++)
+        {
+            int k = i*(i+1)/2 + j;
+            cin >> lower[k];
+        }
+    }
+
+    cout << "Lower Triangular Matrix:\n";
+
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < n; j++)
+        {
+            if(i >= j)
+            {
+                int k = i*(i+1)/2 + j;
+                cout << lower[k] << " ";
+            }
+            else
+                cout << 0 << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
